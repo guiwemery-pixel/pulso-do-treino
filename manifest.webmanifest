@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#14181F",
-  "theme_color": "#14181F",
+  "background_color": "#06080B",
+  "theme_color": "#06080B",
   "lang": "pt-BR",
   "categories": ["health", "fitness", "sports"],
   "icons": [
