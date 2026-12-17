@@ -1,6 +1,6 @@
 // Pulso do Treino: guarda o app para abrir sem internet.
 // A página vem da rede quando há conexão (assim as atualizações chegam) e do cache quando não há.
-const CACHE = 'pulso-do-treino-v4';
+const CACHE = 'pulso-do-treino-v5';
 // mapas: a biblioteca do mapa e os pedaços (tiles) já vistos, com limite para não crescer sem fim
 const CACHE_MAPA = 'pulso-do-treino-mapas';
 const MAX_TILES = 600;

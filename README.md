@@ -47,6 +47,10 @@ condicionamento, fadiga e forma (como no Strava) e a carga da semana comparada �
 
 ![Capa do Pulso do Treino](capa.png)
 
+O visual segue apps como Whoop, Bevel e Vora: tema escuro com cartões de vidro, três anéis no topo de cada treino
+(esforço, intensidade e tempo em Z4–Z5), números grandes e zonas em cores do azul ao vermelho. Em **Ajustes › Aparência**
+dá para escolher o tema claro ou o do sistema.
+
 ## Instalar no celular
 
 - **Android (Chrome):** abra o endereço, toque no menu ⋮ e em **Instalar app** (ou **Adicionar à tela inicial**).

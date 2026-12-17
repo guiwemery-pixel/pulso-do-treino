@@ -6,7 +6,7 @@
 <title>Pulso do Treino</title>
 <!-- pwa -->
 <meta name="description" content="Importe o arquivo do treino (TCX, FIT, GPX ou CSV) e veja a frequência cardíaca, o tempo em cada zona e o histórico para comparar treinos.">
-<meta name="theme-color" content="#14181F">
+<meta name="theme-color" content="#06080B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
@@ -26,41 +26,35 @@
 <!-- /pwa -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap">
 <style>
 /* Layout: uma coluna estreita (até 760px), resumo escuro no topo do treino, o resto recolhido; abas fixas embaixo no celular */
 :root {
-  --bg: #F2EEE6; --surface: #FBF9F4; --surface-2: #EFEAE0; --ink: #14181F; --ink-2: #474C55; --muted: #676C75;
-  --line: #DDD6C8; --grid: #E7E1D5; --axis: #C9C2B3;
-  --accent: #F28C4A; --accent-ink: #B9470F; --accent-soft: rgba(242,140,74,.14); --on-accent: #14181F;
-  --hero: #14181F; --hero-2: #252C38; --hero-ink: #F2EEE6; --hero-muted: #B4BBC6;
-  --z0: #C9C3B6; --z1: #E0A25E; --z2: #DA8142; --z3: #C9612A; --z4: #A8461C; --z5: #7E2D12;
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300;
-  --good: #1C7C3A; --bad: #B3261E;
+  /* escuro por padrão, como Whoop, Bevel e Vora; o claro vem de Ajustes › Aparência */
+  --bg: #06080B; --surface: rgba(24,29,36,.62); --surface-solid: #151A21; --surface-2: rgba(255,255,255,.06); --ink: #F3F5F7; --ink-2: #C3CAD3; --muted: #8B94A1;
+  --line: rgba(255,255,255,.09); --grid: rgba(255,255,255,.06); --axis: rgba(255,255,255,.16);
+  --accent: #3DE08F; --accent-ink: #5CEBA3; --accent-soft: rgba(61,224,143,.14); --on-accent: #04140C;
+  --hero: rgba(22,28,34,.58); --hero-2: rgba(255,255,255,.08); --hero-ink: #F3F5F7; --hero-muted: #9AA3AF;
+  --z0: #4D5562; --z1: #4C9BFF; --z2: #2EC4B6; --z3: #F4C542; --z4: #FF8A3D; --z5: #FF4D61;
+  --s1: #4C9BFF; --s2: #FF6B5E; --s3: #3DE08F; --s4: #F4C542; --s5: #C38BFF; --s6: #2EC4B6;
+  --good: #3DE08F; --bad: #FF5C6C; --warn: #F4C542;
+  --anel-esf: #4C9BFF; --anel-int: #3DE08F; --anel-alta: #FF8A3D;
+  --glow: #2BD68A; --ceu-1: #0B1A16; --ceu-2: #07100E;
+  --vidro: blur(20px) saturate(150%);
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0F1217; --surface: #171C23; --surface-2: #1E242D; --ink: #F2EEE6; --ink-2: #C3C8D0; --muted: #959BA5;
-    --line: #2A313C; --grid: #232A34; --axis: #3A424E;
-    --accent: #F28C4A; --accent-ink: #F5A673; --accent-soft: rgba(242,140,74,.16); --on-accent: #14181F;
-    --hero: #1F2630; --hero-2: #2A3240; --hero-ink: #F2EEE6; --hero-muted: #B4BBC6;
-    --z0: #4A515C; --z1: #F2B582; --z2: #EE9255; --z3: #E1702F; --z4: #BE5020; --z5: #A23C16;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300;
-    --good: #4CC27A; --bad: #F2766B;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0F1217; --surface: #171C23; --surface-2: #1E242D; --ink: #F2EEE6; --ink-2: #C3C8D0; --muted: #959BA5;
-  --line: #2A313C; --grid: #232A34; --axis: #3A424E;
-  --accent: #F28C4A; --accent-ink: #F5A673; --accent-soft: rgba(242,140,74,.16); --on-accent: #14181F;
-  --hero: #1F2630; --hero-2: #2A3240; --hero-ink: #F2EEE6; --hero-muted: #B4BBC6;
-  --z0: #4A515C; --z1: #F2B582; --z2: #EE9255; --z3: #E1702F; --z4: #BE5020; --z5: #A23C16;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300;
-  --good: #4CC27A; --bad: #F2766B;
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #EEF1EF; --surface: rgba(255,255,255,.72); --surface-solid: #FFFFFF; --surface-2: rgba(20,30,26,.05); --ink: #101614; --ink-2: #3E4A45; --muted: #66726D;
+  --line: rgba(16,22,20,.10); --grid: rgba(16,22,20,.07); --axis: rgba(16,22,20,.18);
+  --accent: #10A866; --accent-ink: #0B8550; --accent-soft: rgba(16,168,102,.12); --on-accent: #FFFFFF;
+  --hero: rgba(255,255,255,.7); --hero-2: rgba(16,22,20,.06); --hero-ink: #101614; --hero-muted: #5C6863;
+  --z0: #B9C1BD; --z1: #2F7FE0; --z2: #14A394; --z3: #D9A41C; --z4: #EA6C1E; --z5: #E02F46;
+  --s1: #2F7FE0; --s2: #E0533F; --s3: #10A866; --s4: #D9A41C; --s5: #9157E0; --s6: #14A394;
+  --good: #10A866; --bad: #D62F40; --warn: #C78F0A;
+  --anel-esf: #2F7FE0; --anel-int: #10A866; --anel-alta: #EA6C1E;
+  --glow: #10A866; --ceu-1: #DDEBE4; --ceu-2: #EEF1EF;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -456,10 +450,148 @@ button.cal-d { cursor: pointer; }
 .medidor b { position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px; background: var(--ink); transform: translateX(-2px); }
 .medidor-rot { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lt-esf { color: var(--accent-ink); font-weight: 700; }
+/* ================= aparência: vidro escuro, no estilo de Whoop, Bevel e Vora ================= */
+html { background: var(--bg); }
+body { background: transparent; font-size: 14.5px; letter-spacing: .005em; }
+.ceu { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: radial-gradient(120% 55% at 50% -8%, var(--ceu-1), transparent 62%), linear-gradient(180deg, var(--bg) 0%, var(--ceu-2) 100%); }
+.ceu svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62vh; }
+.ceu .estrelas { position: absolute; inset: 0 0 50% 0; background-image: radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 72% 9%, rgba(255,255,255,.28), transparent), radial-gradient(1px 1px at 38% 32%, rgba(255,255,255,.22), transparent), radial-gradient(1.5px 1.5px at 86% 26%, rgba(255,255,255,.3), transparent), radial-gradient(1px 1px at 58% 22%, rgba(255,255,255,.2), transparent), radial-gradient(1px 1px at 24% 6%, rgba(255,255,255,.25), transparent); }
+:root[data-theme="light"] .ceu .estrelas { display: none; }
+.app { padding-block: 8px 120px; gap: 14px; }
+
+/* topo */
+.marca { font-size: 17px; letter-spacing: -.01em; }
+.topo-acoes .btn-icone, .topo-acoes .btn { background: var(--surface); border-color: var(--line); -webkit-backdrop-filter: var(--vidro); backdrop-filter: var(--vidro); }
+.topo-acoes .btn-icone { width: 42px; height: 42px; border-radius: 50%; }
+
+/* cartões de vidro */
+.card, .resumo, .pasta, .folha, .crono-feito { -webkit-backdrop-filter: var(--vidro); backdrop-filter: var(--vidro); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 18px; gap: 12px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.6); }
+.card.mais { padding: 0; }
+.mais summary { padding: 16px 18px; font-weight: 600; }
+.mais .conteudo { padding: 0 18px 18px; }
+.mais details + details { border-top-color: var(--line); }
+h2 { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.card > h2:first-child, .card-topo h2 { margin-bottom: 2px; }
+h2 .h2-ic, .h2i .h2-ic { display: inline-flex; vertical-align: -3px; margin-right: 7px; }
+.h2-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+h3 { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.nota { color: var(--muted); }
+.texto { color: var(--ink-2); }
+
+/* números grandes e finos */
+.stat b { font-size: clamp(19px, 5.6vw, 27px); font-weight: 300; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; }
+.stats { column-gap: 12px; }
+.topo-acoes .btn-icone svg { width: 20px; height: 20px; }
+.stat span { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+.resumo .stat span { color: var(--hero-muted); }
+.recorde { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; gap: 2px; }
+.recorde span { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; font-weight: 600; }
+.recorde b { font-size: 22px; font-weight: 300; letter-spacing: -.02em; }
+
+/* resumo do treino: anéis grandes no topo */
+.resumo { background: radial-gradient(130% 90% at 50% -20%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 60%), var(--hero); border: 1px solid var(--line); border-radius: 28px; padding: 18px; gap: 16px; box-shadow: 0 14px 40px -20px rgba(0,0,0,.7); }
+.resumo h1 { font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
+.btn-compart, .btn-lapis:hover, .nome-in { background: var(--hero-2) !important; }
+.btn-compart { border: 1px solid var(--line); }
+.chip-pasta { border-color: var(--line); }
+.aneis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; justify-items: center; }
+.anel-g { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; }
+.anel-g svg { width: min(100%, 108px); height: auto; overflow: visible; }
+.anel-g .trilho { fill: none; stroke: var(--hero-2); stroke-width: 7; }
+.anel-g .valor { fill: none; stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--cor-anel)); }
+.anel-g .num { fill: var(--hero-ink); font: 300 25px var(--sans); letter-spacing: -.03em; }
+.anel-g .sub { fill: var(--hero-muted); font: 600 7.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.anel-g b { font-size: 12.5px; font-weight: 600; color: var(--hero-ink); }
+.anel-g small { font-size: 11px; color: var(--hero-muted); margin-top: -4px; }
+.esf { border-top: 1px solid var(--line); }
+.stats-gps, .vs { border-top-color: var(--line); }
+.foco { height: 8px; border-radius: 4px; }
+
+/* abas: barra flutuante de vidro */
+@media (max-width: 720px) {
+  .abas { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 6px; border: 1px solid var(--line); border-radius: 26px; background: color-mix(in srgb, var(--surface-solid) 78%, transparent); -webkit-backdrop-filter: var(--vidro); backdrop-filter: var(--vidro); box-shadow: 0 12px 34px rgba(0,0,0,.45); }
+  .aba { border-radius: 20px; padding: 7px 2px; font-size: 10.5px; }
+  .aba[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+  .topo-acoes .importar-topo { display: none; }
+}
+@media (min-width: 721px) {
+  .abas { background: var(--surface); border-color: var(--line); border-radius: 999px; padding: 5px; -webkit-backdrop-filter: var(--vidro); backdrop-filter: var(--vidro); }
+  .aba { border-radius: 999px; }
+  .aba[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+}
+.fab { position: fixed; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 58px; height: 58px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--line); color: var(--accent); cursor: pointer; -webkit-backdrop-filter: var(--vidro); backdrop-filter: var(--vidro); box-shadow: 0 10px 28px rgba(0,0,0,.45), inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.fab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+@media (min-width: 721px) { .fab { display: none; } }
+.crono-pilula { right: auto; left: 16px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); border: 1px solid var(--line); }
+.toast { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); border-radius: 16px; background: var(--surface-solid); color: var(--ink); border: 1px solid var(--line); }
+@media (min-width: 721px) { .toast { bottom: 24px; } }
+
+/* botões, campos e pílulas */
+.btn { background: var(--surface-2); border-color: var(--line); min-height: 40px; padding: 8px 16px; }
+.btn:hover { border-color: var(--axis); }
+.btn-acento { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px -8px var(--accent); }
+.btn-link { color: var(--accent-ink); }
+input[type="number"], input[type="text"], select, textarea { background: var(--surface-2); border-color: var(--line); border-radius: 12px; min-height: 40px; }
+select option { background: var(--surface-solid); color: var(--ink); }
+.seletor select { border-radius: 999px; padding-inline: 16px; }
+.seletor .btn-icone { border-radius: 50%; width: 40px; }
+.alternar, .segmentado { background: var(--surface-2); border-color: var(--line); border-radius: 999px; padding: 3px; }
+.alternar button, .segmentado button { border-radius: 999px; padding: 5px 12px; }
+.alternar button[aria-pressed="true"], .segmentado button[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--ink); box-shadow: none; }
+.abas-cartao button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.aviso { background: var(--surface); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); border-radius: 999px; padding: 8px 14px; -webkit-backdrop-filter: var(--vidro); backdrop-filter: var(--vidro); }
+.aviso > span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 8px var(--warn); }
+.selo { background: transparent; border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-ink); }
+.selo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.selo.alerta { border-color: color-mix(in srgb, var(--bad) 50%, transparent); }
+.selo.bom { border-color: color-mix(in srgb, var(--good) 50%, transparent); }
+.chave input { background: var(--axis); }
+.chips-opcao button { background: var(--surface-2); border-color: var(--line); }
+
+/* barras em cápsula */
+.zl-trilho { height: 8px; background: var(--surface-2); border-radius: 4px; }
+.zl-barra { border-radius: 4px; box-shadow: 0 0 10px -2px currentColor; }
+.pilha { border-radius: 999px; }
+.foco i:first-child, .pilha .seg:first-child { border-radius: 999px 0 0 999px; }
+.medidor { border-radius: 999px; }
+
+/* leitura do treino */
+.leituras .ic { border-radius: 50%; background: var(--surface-2); color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--line); }
+.leituras .ic.bom { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.leituras .ic.alerta { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.leituras li { font-size: 14px; }
+
+/* calendário em pontos, como a constância do Vora */
+.cal { gap: 4px; }
+.cal-d { border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.cal-d.n1 { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.cal-d.n2 { background: color-mix(in srgb, var(--accent) 65%, transparent); }
+.cal-d.n3 { background: var(--accent); box-shadow: 0 0 6px -1px var(--accent); }
+.cal-d.n4 { background: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 8px var(--accent); }
+.cal-d.hoje { outline-color: var(--ink); }
+
+/* listas e tabelas */
+.lt { border-bottom-color: var(--line); }
+.tabela th { border-bottom-color: var(--line); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.tabela td { border-bottom-color: var(--grid); }
+.dica-graf, #dica { background: var(--surface-solid); border-color: var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.t-marca { stroke: var(--surface-solid); }
+.mapa, .previa { border-radius: 18px; }
+.mapa-acoes button { background: var(--surface-solid); }
+.pasta { background: var(--surface); border-color: var(--line); border-radius: 22px; }
+.folha { background: color-mix(in srgb, var(--surface-solid) 92%, transparent); border: 1px solid var(--line); border-bottom: 0; border-radius: 26px 26px 0 0; }
+.folha-fundo { background: rgba(0,0,0,.6); }
+.trecho, .achar { border-color: var(--line); border-radius: 16px; }
+.achar { background: var(--surface-2); }
+.crono-tela { background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--glow) 18%, transparent), transparent 60%), var(--surface-solid); }
+.soltar { background: rgba(4,8,6,.78); }
+.aparencia { display: flex; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
+<div class="ceu" aria-hidden="true"><div class="estrelas"></div><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ceu-mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--glow);stop-opacity:.28"/><stop offset=".55" style="stop-color:var(--glow);stop-opacity:.07"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></linearGradient><linearGradient id="ceu-ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--glow);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></linearGradient></defs><path d="M0 212 L38 190 L64 198 L104 158 L140 176 L176 132 L204 104 L232 138 L262 122 L300 160 L334 142 L372 170 L400 160 L400 300 L0 300Z" fill="url(#ceu-mt)"/><path d="M0 224.57142857142858 L38 205.71428571428572 L64 212.57142857142858 L104 178.28571428571428 L140 193.71428571428572 L176 156.0 L204 132.0 L232 161.14285714285714 L262 147.42857142857142 L300 180.0 L334 164.57142857142858 L372 188.57142857142858 L400 180.0 M0 237.14285714285714 L38 221.42857142857142 L64 227.14285714285714 L104 198.57142857142856 L140 211.42857142857144 L176 180.0 L204 160.0 L232 184.28571428571428 L262 172.85714285714286 L300 200.0 L334 187.14285714285714 L372 207.14285714285714 L400 200.0 M0 249.71428571428572 L38 237.14285714285714 L64 241.71428571428572 L104 218.85714285714286 L140 229.14285714285714 L176 204.0 L204 188.0 L232 207.42857142857144 L262 198.28571428571428 L300 220.0 L334 209.71428571428572 L372 225.71428571428572 L400 220.0 M0 262.2857142857143 L38 252.85714285714286 L64 256.2857142857143 L104 239.14285714285714 L140 246.85714285714286 L176 228.0 L204 216.0 L232 230.57142857142856 L262 223.71428571428572 L300 240.0 L334 232.28571428571428 L372 244.28571428571428 L400 240.0 M0 274.85714285714283 L38 268.57142857142856 L64 270.8571428571429 L104 259.42857142857144 L140 264.57142857142856 L176 252.0 L204 244.0 L232 253.71428571428572 L262 249.14285714285714 L300 260.0 L334 254.85714285714286 L372 262.8571428571429 L400 260.0 M104 158 L8.0 300 M104 158 L64.0 300 M104 158 L104.0 300 M104 158 L144.0 300 M104 158 L200.0 300 M176 132 L80.0 300 M176 132 L136.0 300 M176 132 L176.0 300 M176 132 L216.0 300 M176 132 L272.0 300 M204 104 L108.0 300 M204 104 L164.0 300 M204 104 L204.0 300 M204 104 L244.0 300 M204 104 L300.0 300 M262 122 L166.0 300 M262 122 L222.0 300 M262 122 L262.0 300 M262 122 L302.0 300 M262 122 L358.0 300 M334 142 L238.0 300 M334 142 L294.0 300 M334 142 L334.0 300 M334 142 L374.0 300 M334 142 L430.0 300" fill="none" stroke="url(#ceu-ln)" stroke-width=".5"/><path d="M0 212 L38 190 L64 198 L104 158 L140 176 L176 132 L204 104 L232 138 L262 122 L300 160 L334 142 L372 170 L400 160" fill="none" style="stroke:var(--glow);stroke-opacity:.6" stroke-width=".9"/></svg></div>
 <div class="app">
   <header class="topo">
     <div class="marca">
@@ -469,7 +601,7 @@ button.cal-d { cursor: pointer; }
     <div class="topo-acoes">
       <button class="btn" id="instalar" hidden>Instalar</button>
       <button class="btn btn-icone" data-crono aria-label="Cronômetro de rolas e partidas" title="Cronômetro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.5-1.5"/></svg></button>
-      <label class="btn btn-acento" for="arquivo">+ Importar</label>
+      <label class="btn btn-acento importar-topo" for="arquivo">+ Importar</label>
       <input id="arquivo" class="oculto-visual" type="file" multiple>
       <input id="restaurar" class="oculto-visual" type="file" accept=".json,application/json">
     </div>
@@ -494,12 +626,16 @@ button.cal-d { cursor: pointer; }
 <div id="soltar" class="soltar" hidden><span>Solte o arquivo do treino</span></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <button id="crono-pilula" class="crono-pilula" data-crono hidden></button>
+<label class="fab" for="arquivo" aria-label="Importar treino" title="Importar treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label>
 <div id="dica" hidden></div>
 
 <script>
 'use strict';
 (() => {
 // ================= utilidades =================
+// ícones coloridos dos títulos dos cartões
+const IC_TITULO = {coracao: ['var(--s2)', '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>'], zonas: ['var(--z4)', '<path d="M5 20V12M10 20V8M15 20v-5M20 20V4"/>'], leitura: ['var(--accent)', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'], mapa: ['var(--s3)', '<path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'], parciais: ['var(--s1)', '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'], forma: ['var(--s5)', '<path d="M3 17l6-6 4 4 8-8"/>'], cal: ['var(--accent)', '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>']};
+const ic = k => `<span class="h2-ic" style="color:${IC_TITULO[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC_TITULO[k][1]}</svg></span>`;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1738,10 +1874,13 @@ async function renderTreino() {
   const esf = esforcoDe(trimpDoHist(r.hist, Z)), nivel = nivelEsforco(esf), foco = focoDoTreino(an.zt);
   const kcalEst = tot.calorias == null ? caloriasEstimadas(r.hist) : null;
   const quarto = tot.calorias != null ? stat(fmtN(tot.calorias), 'kcal') : kcalEst != null ? stat(fmtN(kcalEst), 'kcal (estimado)') : dist && !gps ? stat(`${fmtN(dist / 1000, 1)} km`, 'distância') : stat(fmtN(r.fcMin), 'FC mín.');
-  const statsGps = gps ? (() => { const [v] = ritmoOuVel(gps.velMed, meta.tipo); return `<div class="stats stats-gps">${stat(`${fmtKm(gps.distM)} km`, 'distância')}${stat(v, usaVelocidade(meta.tipo) ? 'km/h média' : 'ritmo /km')}${stat(durCurta(gps.movS), 'em movimento')}${stat(gps.subidaM != null ? `${fmtN(gps.subidaM)} m` : '–', 'subida')}</div>`; })() : '';
-  const circ = 2 * Math.PI * 26;
-  const blocoEsf = `<div class="esf"><svg class="anel" viewBox="0 0 64 64" role="img" aria-label="Esforço ${esc(fmtEsf(esf))} de 21"><circle class="anel-trilho" cx="32" cy="32" r="26"/><circle class="anel-valor" cx="32" cy="32" r="26" stroke-dasharray="${(esf / 21 * circ).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${esc(fmtEsf(esf))}</text></svg>
-    <div class="esf-txt"><span><b>Esforço ${esc(nivel.nome.toLowerCase())}</b> · foco: ${esc(foco.rotulo.toLowerCase())}</span>
+  const statsGps = gps ? (() => { const [v] = ritmoOuVel(gps.velMed, meta.tipo); return `<div class="stats stats-gps">${stat(`${fmtN(gps.distM / 1000, 1)} km`, 'distância')}${stat(v, usaVelocidade(meta.tipo) ? 'km/h média' : 'ritmo /km')}${stat(durCurta(gps.movS), 'em movimento')}${stat(gps.subidaM != null ? `${fmtN(gps.subidaM)} m` : '–', 'subida')}</div>`; })() : '';
+  // três anéis no topo, como Whoop e Bevel: esforço, intensidade (FC média ÷ máxima) e tempo em Z4–Z5
+  const anelG = (frac, cor, num, sub, nome, legenda) => { const c = 2 * Math.PI * 42, f = clamp(frac || 0, 0, 1);
+    return `<div class="anel-g" style="--cor-anel:${cor}"><svg viewBox="0 0 100 100" role="img" aria-label="${esc(nome)}: ${esc(num)} ${esc(sub)}"><circle class="trilho" cx="50" cy="50" r="42"/><circle class="valor" cx="50" cy="50" r="42" style="stroke:${cor}" stroke-dasharray="${(f * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/><text class="num" x="50" y="54" text-anchor="middle">${esc(num)}</text><text class="sub" x="50" y="68" text-anchor="middle">${esc(sub)}</text></svg><b>${esc(nome)}</b><small>${esc(legenda)}</small></div>`; };
+  const intens = r.fcMed / Z.fcmax, alta = an.altaS / (an.totalZ || 1);
+  const aneis = `<div class="aneis">${anelG(esf / 21, 'var(--anel-esf)', fmtEsf(esf), 'de 21', 'Esforço', nivel.nome)}${anelG(intens, 'var(--anel-int)', fmtPct(intens), 'FC máx.', 'Intensidade', `média ${fmtN(r.fcMed)} bpm`)}${anelG(alta, 'var(--anel-alta)', fmtPct(alta), 'do tempo', 'Z4–Z5', fmtMin(an.altaS))}</div>`;
+  const blocoEsf = `<div class="esf"><div class="esf-txt"><span><b>Foco: ${esc(foco.rotulo.toLowerCase())}</b></span>
       <div class="foco" aria-hidden="true">${foco.partes.map(p => p.v > 0 ? `<i style="flex:${p.v.toFixed(3)} 1 0;background:${p.cor}"></i>` : '').join('')}</div>
       <div class="foco-leg">${foco.partes.map(p => `<span><i style="background:${p.cor}"></i>${p.nome} ${fmtPct(p.v)}</span>`).join('')}</div></div></div>`;
   const resumo = `<section class="resumo">
@@ -1749,13 +1888,13 @@ async function renderTreino() {
     <p class="resumo-sub">${meta.titulo ? `${esc(meta.tipo)} · ` : ''}${esc(fmtDiaSemana(meta.inicioMs, meta.fusoMin))}, ${esc(fmtData(meta.inicioMs, meta.fusoMin))} · ${esc(fmtHora(meta.inicioMs, meta.fusoMin))}–${esc(fmtHora(fim, meta.fusoMin))}</p>
     ${demo ? '' : `<div class="pasta-linha" id="t-pasta-linha"><button class="chip-pasta${pastaDe(meta.pasta) ? ' tem' : ''}" id="t-pasta" aria-label="Pasta do treino">${ICONE_PASTA}<span>${esc(pastaDe(meta.pasta)?.nome || 'Pôr numa pasta')}</span></button></div>`}</div>
     <button class="btn-compart" id="t-compartilhar" aria-label="Compartilhar a imagem do treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span></button></div>
-    <div class="stats">${stat(durCurta(r.duracaoS), 'duração')}${stat(fmtN(r.fcMed), 'FC média')}${stat(fmtN(r.fcMax), 'FC máx.')}${quarto}</div>${statsGps}${blocoEsf}${demo ? '' : linhaVs(meta, an, Z, palavraTrecho(meta.tipo))}</section>`;
+    ${aneis}<div class="stats">${stat(durCurta(r.duracaoS), 'duração')}${stat(fmtN(r.fcMed), 'FC média')}${stat(fmtN(r.fcMax), 'FC máx.')}${quarto}</div>${statsGps}${blocoEsf}${demo ? '' : linhaVs(meta, an, Z, palavraTrecho(meta.tipo))}</section>`;
   const corMapa = E.cfg.corMapa || 'zona';
-  const cartaoMapa = gps?.temMapa ? `<section class="card"><div class="card-topo"><h2>Percurso</h2><div class="alternar" role="group" aria-label="Cor do percurso">${[['zona', 'Zona FC'], ['ritmo', usaVelocidade(meta.tipo) ? 'Velocidade' : 'Ritmo'], ...(series.alt ? [['alt', 'Altitude']] : [])].map(([k, n]) => `<button data-cor-mapa="${k}" aria-pressed="${corMapa === k}">${n}</button>`).join('')}</div></div>
+  const cartaoMapa = gps?.temMapa ? `<section class="card"><div class="card-topo"><h2>${ic('mapa')}Percurso</h2><div class="alternar" role="group" aria-label="Cor do percurso">${[['zona', 'Zona FC'], ['ritmo', usaVelocidade(meta.tipo) ? 'Velocidade' : 'Ritmo'], ...(series.alt ? [['alt', 'Altitude']] : [])].map(([k, n]) => `<button data-cor-mapa="${k}" aria-pressed="${corMapa === k}">${n}</button>`).join('')}</div></div>
     <div class="mapa-caixa" id="mapa-caixa"><div class="mapa"></div><div class="mapa-acoes"><button data-mapa-cheio>Tela cheia</button></div></div><div id="mapa-leg"></div>
     <p class="nota">Passe o dedo no gráfico da FC para ver onde você estava; toque no percurso para ver os números de cada ponto. ♥: FC máxima.</p></section>` : '';
   const leituras = leiturasDoTreino(meta, series, an, Z, gps, esf, nivel, foco);
-  const cartaoLeitura = `<section class="card"><h2>Leitura do treino</h2><ul class="leituras">${leituras.map(l => `<li><span class="ic ${l.cls || ''}" aria-hidden="true">${ICONES_LEITURA[l.ic]}</span><span>${l.html}</span></li>`).join('')}</ul>
+  const cartaoLeitura = `<section class="card"><h2>${ic('leitura')}Leitura do treino</h2><ul class="leituras">${leituras.map(l => `<li><span class="ic ${l.cls || ''}" aria-hidden="true">${ICONES_LEITURA[l.ic]}</span><span>${l.html}</span></li>`).join('')}</ul>
     <p class="nota">Interpretação automática pela FC${gps ? (gps.temMapa ? ' e pelo GPS' : ' e pela distância') : ''}. O esforço (0 a 21) vem do TRIMP, que pesa mais o tempo em FC alta; ${E.cfg.fcrep ? '' : 'sem a FC de repouso em Ajustes, o app usa 60 bpm; '}não é o mesmo número do Whoop.</p></section>`;
   const zonasMax = Math.max(1, ...an.zt);
   const listaZonas = [0, 1, 2, 3, 4, 5].filter(z => z > 0 || an.zt[0] > 0).map(z => `<div class="zl">
@@ -1813,10 +1952,10 @@ async function renderTreino() {
   const excluir = demo ? '' : `<div class="confirmar"><button class="btn-link btn-perigo" id="excluir">Excluir este treino</button></div>`;
   removerMapa();
   raiz.innerHTML = `${aviso}${seletor}${resumo}${cartaoMapa}${cartaoLeitura}${cartaoKm}
-    <section class="card"><div class="card-topo"><h2>Frequência cardíaca</h2><label class="chave"><input type="checkbox" id="c-picos" ${picos ? 'checked' : ''}>Picos</label></div><div class="graf" id="g-fc"></div>
+    <section class="card"><div class="card-topo"><h2>${ic('coracao')}Frequência cardíaca</h2><label class="chave"><input type="checkbox" id="c-picos" ${picos ? 'checked' : ''}>Picos</label></div><div class="graf" id="g-fc"></div>
       ${picos && nomeados ? `<ol class="leg-trechos">${trechos.map(tr => tr.nome ? `<li><b>${esc(tr.curto)}</b> ${esc(tr.nome)}</li>` : '').join('')}</ol>` : ''}
       ${picos ? `<p class="nota">${marcados ? `Faixas: ${contagem}.` : nBlocos ? `Faixas: ${nBlocos === 1 ? 'o pico' : `os ${nBlocos} picos`} acima de ${fmtN(an.limiar)} bpm. Dê nomes a ${nBlocos === 1 ? 'ele' : 'eles'} em “Picos e ${W.varios}”.` : `Nenhum pico acima de ${fmtN(an.limiar)} bpm.`}</p>` : ''}</section>
-    <section class="card"><div class="card-topo"><h2>Tempo em cada zona</h2><span class="nota">carga ${fmtN(an.carga)}</span></div><div class="zonas-lista">${listaZonas}</div></section>
+    <section class="card"><div class="card-topo"><h2>${ic('zonas')}Tempo em cada zona</h2><span class="nota">carga ${fmtN(an.carga)}</span></div><div class="zonas-lista">${listaZonas}</div></section>
     <section class="card mais">
       ${secCorrida}
       ${secao('picos', `Picos e ${W.varios}`, marcados ? `${contagem}${nomeados ? ` · ${nomeados} com nome` : ''}` : `${nBlocos} ${nBlocos === 1 ? 'pico' : 'picos'}${nomeados ? ` · ${nomeados} com nome` : ''}`, blocos)}
@@ -2060,7 +2199,7 @@ function desenharParciais(el, lista, o) {
 }
 function cartaoParciais(meta, series, P, gps, Z) {
   const temVoltas = (meta.voltas || []).length >= 2;
-  return `<section class="card" id="c-parciais"><div class="card-topo"><h2>Parciais</h2><div class="alternar" role="group" aria-label="Tamanho das parciais"><button data-parc="1000">1 km</button><button data-parc="500">500 m</button>${temVoltas ? '<button data-parc="voltas">Voltas</button>' : ''}</div></div>
+  return `<section class="card" id="c-parciais"><div class="card-topo"><h2>${ic('parciais')}Parciais</h2><div class="alternar" role="group" aria-label="Tamanho das parciais"><button data-parc="1000">1 km</button><button data-parc="500">500 m</button>${temVoltas ? '<button data-parc="voltas">Voltas</button>' : ''}</div></div>
     ${resumoCorrida(gps, meta)}<div class="graf" id="g-km"></div>
     <div class="legenda"><span><i style="background:var(--z3)"></i>${usaVelocidade(meta.tipo) ? 'velocidade' : 'ritmo'} (na cor da zona da FC)</span><span><i class="lk" style="background:var(--ink)"></i>FC média</span></div>
     <div id="t-km"></div>
@@ -2253,7 +2392,7 @@ function carregarLeaflet() {
   });
   return promessaLeaflet;
 }
-const temaEscuro = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+const temaEscuro = () => document.documentElement.dataset.theme !== 'light';
 const corCSS = nome => getComputedStyle(document.documentElement).getPropertyValue(nome).trim() || '#888';
 function removerMapa() { try { mapaAtual?.remover(); } catch (e) { /* já removido */ } mapaAtual = null; }
 // cor de cada ponto do percurso conforme a métrica (zona da FC, ritmo ou altitude), e a legenda
@@ -2576,7 +2715,7 @@ function cartaoForma(f) {
   const lf = leituraForma(f.forma), la = leituraAcwr(f.acwr), pouco = f.diasHist < 42;
   const pos = f.acwr == null ? null : clamp((f.acwr - 0.4) / 1.5 * 100, 0, 100);
   const sinal = v => `${v > 0.5 ? '+' : v < -0.5 ? '−' : ''}${fmtN(Math.abs(v))}`;
-  return `<section class="card"><div class="card-topo"><h2>Carga e forma</h2><span class="selo ${lf.cls}">${esc(lf.nome)}</span></div>
+  return `<section class="card"><div class="card-topo"><h2>${ic('forma')}Carga e forma</h2><span class="selo ${lf.cls}">${esc(lf.nome)}</span></div>
     <div class="stats forma-stats">${stat(fmtN(f.ctl), 'condicionamento')}${stat(fmtN(f.atl), 'fadiga')}${stat(sinal(f.forma), 'forma')}${stat(f.acwr == null ? '–' : fmtN(f.acwr, 2), 'semana ÷ habitual')}</div>
     <p class="texto">${esc(lf.texto)}</p>
     ${la ? `<div><div class="medidor" role="img" aria-label="Carga da semana: ${esc(fmtN(f.acwr, 2))} vez a habitual"><b style="left:${pos.toFixed(1)}%"></b></div><div class="medidor-rot"><span>0,4</span><span>0,8</span><span>1,3</span><span>1,5</span><span>1,9+</span></div></div>
@@ -2747,6 +2886,7 @@ function renderAjustes() {
       <div class="botoes"><button class="btn btn-acento" data-backup ${n ? '' : 'disabled'}>Fazer backup</button>${podeCompartilhar() && n ? '<button class="btn" data-backup-enviar>Enviar…</button>' : ''}<label class="btn" for="restaurar">Restaurar backup</label></div>
       <p class="nota">Restaurar junta os treinos do arquivo aos que já estão aqui, sem duplicar.</p>
       ${n ? `<div class="confirmar">${E.confirmarApagar ? `<span>Apagar os ${n} treinos? Isso não pode ser desfeito.</span><button class="btn btn-perigo-cheio" id="b-apagar-sim">Apagar tudo</button><button class="btn" id="b-apagar-nao">Cancelar</button>` : '<button class="btn-link btn-perigo" id="b-apagar">Apagar todos os treinos</button>'}</div>` : ''}</section>
+    <section class="card"><h2>Aparência</h2><div class="segmentado">${[['escuro', 'Escuro'], ['claro', 'Claro'], ['sistema', 'Do sistema']].map(([k, n]) => `<button data-tema="${k}" aria-pressed="${(E.cfg.tema || 'escuro') === k}">${n}</button>`).join('')}</div></section>
     ${comoApp()}
     <section class="card mais">${secao('refs', 'De onde vêm os cálculos', '', `<ul class="refs">
         <li>FC máxima pela idade (208 − 0,7 × idade): Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. J Am Coll Cardiol. 2001;37(1):153-6.</li>
@@ -2761,6 +2901,7 @@ function renderAjustes() {
       <p class="nota">A estimativa pela idade erra vários bpm de pessoa para pessoa; um teste de esforço dá o valor real. A carga por zonas soma os minutos de cada zona multiplicados pelo número da zona. O esforço de 0 a 21 transforma o TRIMP numa escala parecida com a do Whoop (21 × (1 − e<sup>−TRIMP/80</sup>)), mas a fórmula do Whoop não é pública, então os números não são iguais. O desacoplamento compara ritmo ÷ FC na 1ª e na 2ª metade; abaixo de 5% indica boa base aeróbica.</p>`)}</section>`;
   ligarSecoes(raiz);
   $('#z-met').value = metodo;
+  $$('[data-tema]', raiz).forEach(b => b.addEventListener('click', () => { E.cfg.tema = b.dataset.tema; salvarConfig(); aplicarTema(); renderAjustes(); }));
   $('#z-sexo').value = c.sexo || '';
   $('#z-peso').addEventListener('input', e => { const v = parseFloat(e.target.value); E.cfg.peso = v >= 30 && v <= 250 ? v : null; salvarConfig(); st(); });
   $('#z-sexo').addEventListener('change', e => { E.cfg.sexo = e.target.value || null; salvarConfig(); st(); });
@@ -2814,8 +2955,8 @@ async function enviarArquivo(nome, conteudo) {
 const FORMATOS = { stories: { nome: 'Stories', w: 1080, h: 1920 }, feed: { nome: 'Feed', w: 1080, h: 1350 }, quadrado: { nome: 'Quadrado', w: 1080, h: 1080 } };
 const FUNDOS = { escuro: 'Escuro', claro: 'Claro', foto: 'Foto', transparente: 'Sem fundo' };
 const PALETA_IMG = {
-  escuro: { fundo: '#14181F', tinta: '#F2EEE6', suave: '#AEB5C0', acento: '#F28C4A', trilho: 'rgba(255,255,255,.12)', zonas: ['#5A616C', '#F2B582', '#EE9255', '#E1702F', '#BE5020', '#A23C16'] },
-  claro: { fundo: '#F2EEE6', tinta: '#14181F', suave: '#5F646C', acento: '#B9470F', trilho: 'rgba(20,24,31,.10)', zonas: ['#C9C3B6', '#E0A25E', '#DA8142', '#C9612A', '#A8461C', '#7E2D12'] }
+  escuro: { fundo: '#06080B', tinta: '#F2EEE6', suave: '#AEB5C0', acento: '#F28C4A', trilho: 'rgba(255,255,255,.12)', zonas: ['#4D5562', '#4C9BFF', '#2EC4B6', '#F4C542', '#FF8A3D', '#FF4D61'] },
+  claro: { fundo: '#F2EEE6', tinta: '#14181F', suave: '#5F646C', acento: '#B9470F', trilho: 'rgba(20,24,31,.10)', zonas: ['#B9C1BD', '#2F7FE0', '#14A394', '#D9A41C', '#EA6C1E', '#E02F46'] }
 };
 const cartao = { foto: null };
 const fonteImg = (peso, t) => `${peso} ${t}px "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
@@ -2853,7 +2994,7 @@ function desenharRota(ctx, series, gi, x, y, w, h, cor, tinta, grossura = 7) {
 const BLOCOS_CARTAO = [['marca', 'Marca do app'], ['titulo', 'Nome'], ['data', 'Data e hora'], ['frase', 'Frase'], ['numeros', 'Números'], ['esforco', 'Esforço'], ['percurso', 'Mapa do percurso'], ['grafico', 'Gráfico da FC'], ['parciais', 'Km a km'], ['zonas', 'Zonas'], ['trechos', 'Rolas']];
 const BLOCOS_PADRAO = { marca: true, titulo: true, data: true, frase: false, numeros: true, esforco: true, percurso: true, grafico: true, parciais: false, zonas: true, trechos: false };
 const POSICOES = { topo: 'Topo', centro: 'Centro', base: 'Base' };
-const CORES_CARTAO = { laranja: ['#F28C4A', '#B9470F'], azul: ['#4F9BF0', '#1F5FAF'], verde: ['#2FC48D', '#137A52'], rosa: ['#F07AA6', '#B23A68'], branco: ['#F2EEE6', '#14181F'] };
+const CORES_CARTAO = { verde: ['#3DE08F', '#10A866'], laranja: ['#F28C4A', '#B9470F'], azul: ['#4F9BF0', '#1F5FAF'], rosa: ['#F07AA6', '#B23A68'], branco: ['#F2EEE6', '#14181F'] };
 const MAX_NUMEROS = 8;
 // tudo que a imagem precisa saber do treino, calculado uma vez quando a folha abre
 function dadosDoCartao(meta, series) {
@@ -2915,7 +3056,7 @@ async function desenharCartao(cv, meta, series, D, opc = {}) {
   const fundo = E.cfg.cartaoFundo === 'foto' && !cartao.foto ? 'escuro' : (E.cfg.cartaoFundo || 'escuro');
   const semFundo = fundo === 'transparente', comFoto = fundo === 'foto';
   const base = fundo === 'claro' ? PALETA_IMG.claro : semFundo || comFoto ? { ...PALETA_IMG.escuro, suave: '#E1E5EB' } : PALETA_IMG.escuro;
-  const corEsc = CORES_CARTAO[E.cfg.cartaoCor] || CORES_CARTAO.laranja, P = { ...base, acento: fundo === 'claro' ? corEsc[1] : corEsc[0] };
+  const corEsc = CORES_CARTAO[E.cfg.cartaoCor] || CORES_CARTAO.verde, P = { ...base, acento: fundo === 'claro' ? corEsc[1] : corEsc[0] };
   try { await Promise.all([document.fonts.load(fonteImg(700, 80)), document.fonts.load(fonteImg(400, 30)), document.fonts.load(fonteImg(600, 30))]); } catch (e) { /* usa a fonte do sistema */ }
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
@@ -3175,7 +3316,7 @@ function abrirCartao(meta, series) {
     const { b, nums } = escolhasCartao(D);
     if (!POSICOES[E.cfg.cartaoPos]) E.cfg.cartaoPos = E.cfg.cartaoFundo === 'foto' ? 'base' : 'centro';
     $$('.segmentado[data-grupo] button', el).forEach(x => x.setAttribute('aria-pressed', String(E.cfg[x.parentElement.dataset.grupo] === x.dataset.valor)));
-    $$('[data-cor]', el).forEach(x => x.setAttribute('aria-pressed', String((CORES_CARTAO[E.cfg.cartaoCor] ? E.cfg.cartaoCor : 'laranja') === x.dataset.cor)));
+    $$('[data-cor]', el).forEach(x => x.setAttribute('aria-pressed', String((CORES_CARTAO[E.cfg.cartaoCor] ? E.cfg.cartaoCor : 'verde') === x.dataset.cor)));
     $$('[data-bloco]', el).forEach(x => x.setAttribute('aria-pressed', String(!!b[x.dataset.bloco])));
     $$('[data-num]', el).forEach(x => { const i = nums.indexOf(x.dataset.num); x.setAttribute('aria-pressed', String(i >= 0)); x.firstElementChild.textContent = i >= 0 ? i + 1 : ''; });
     $('#cartao-nums').hidden = !b.numeros;
@@ -3587,7 +3728,7 @@ function cartaoFrequencia(lista, larg) {
   }
   const seq = semanasSeguidas(lista), noPeriodo = lista.filter(t => chaveDia(t.inicioMs, t.fusoMin) >= ini).length;
   const semanas = n => `${n} ${n === 1 ? 'semana' : 'semanas seguidas'}`;
-  return `<section class="card"><div class="card-topo"><h2>Frequência</h2><span class="nota">${seq.atual ? `${semanas(seq.atual)} com treino` : 'nenhum treino nas últimas 2 semanas'}</span></div>
+  return `<section class="card"><div class="card-topo"><h2>${ic('cal')}Frequência</h2><span class="nota">${seq.atual ? `${semanas(seq.atual)} com treino` : 'nenhum treino nas últimas 2 semanas'}</span></div>
     <div class="cal" style="grid-template-columns:24px repeat(${N}, minmax(0, 20px))">${html}</div>
     <div class="cal-leg"><span>menos</span>${[0, 1, 2, 3, 4].map(n => `<i class="cal-d n${n}"></i>`).join('')}<span>mais</span>
       <span class="cal-num">${fmtN(noPeriodo / N, 1)} por semana · recorde: ${semanas(seq.melhor)}</span></div></section>`;
@@ -3722,6 +3863,13 @@ function ligarEventos() {
   window.addEventListener('scroll', () => { dica.hidden = true; }, { passive: true });
 }
 
+// aparência: escuro (padrão), claro ou o do sistema
+function aplicarTema() {
+  const t = E.cfg.tema || 'escuro', claro = t === 'claro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.dataset.theme = claro ? 'light' : 'dark';
+  $('meta[name="theme-color"]')?.setAttribute('content', claro ? '#EEF1EF' : '#06080B');
+}
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (E.cfg.tema === 'sistema') aplicarTema(); });
 async function iniciar() {
   ligarEventos();
   ligarInstalacao();
@@ -3731,6 +3879,7 @@ async function iniciar() {
     Armazem = await escolherArmazem();
     const cfg = await Armazem.config().catch(() => null);
     E.cfg = { ...CONFIG_PADRAO, ...(cfg || {}) };
+    aplicarTema();
     E.treinos = (await Armazem.listar()).filter(t => t && t.id && t.resumo);
   } catch (e) {
     Armazem = armazemMemoria();
